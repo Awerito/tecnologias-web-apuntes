@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Image layers</title>
+    <!-- Source: docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #ffffff;
+        font-family: system-ui, sans-serif;
+        font-size: 18px;
+        color: #111827;
+        width: 1200px;
+        height: 640px;
+        overflow: hidden;
+      }
+      .scene {
+        height: 640px;
+        padding: 28px 32px;
+        display: flex;
+        flex-direction: column;
+      }
+      .row {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+      }
+      .col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .head {
+        font-weight: 700;
+        font-size: 17px;
+        color: #374151;
+        letter-spacing: 0.04em;
+      }
+      .image {
+        width: 430px;
+        border: 3px solid #111827;
+        border-radius: 16px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .layer {
+        display: flex;
+        justify-content: space-between;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: #f3f4f6;
+        font-family: ui-monospace, monospace;
+        font-size: 17px;
+      }
+      .layer small {
+        font-family: system-ui, sans-serif;
+        color: #6b7280;
+        font-size: 15px;
+      }
+      .layer.base {
+        background: #e5e7eb;
+        padding: 26px 16px;
+      }
+      .arrow {
+        color: #6b7280;
+        font-size: 16px;
+        text-align: center;
+        width: 110px;
+      }
+      .arrow b {
+        display: block;
+        font-size: 40px;
+        color: #111827;
+      }
+      .containers {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .container {
+        width: 340px;
+        border: 3px solid #111827;
+        border-radius: 16px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .container .name {
+        font-weight: 700;
+      }
+      .rw {
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: #2563eb;
+        color: #ffffff;
+        font-weight: 600;
+      }
+      .ro {
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 2px dashed #9ca3af;
+        color: #6b7280;
+      }
+      .caption {
+        color: #6b7280;
+        font-size: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene">
+      <div class="row">
+        <div class="col">
+          <div class="head">IMAGEN todo-app · SOLO LECTURA</div>
+          <div class="image">
+            <div class="layer">
+              <span>RUN npm ci</span><small>202 MB</small>
+            </div>
+            <div class="layer">
+              <span>COPY backend ./</span><small>332 kB</small>
+            </div>
+            <div class="layer">
+              <span>WORKDIR /usr/local/app</span><small>16.4 kB</small>
+            </div>
+            <div class="layer base">
+              <span>node:22 · 8 capas</span><small>1.2 GB · compartidas</small>
+            </div>
+          </div>
+        </div>
+        <div class="arrow"><b>&#8594;</b>parte de</div>
+        <div class="containers">
+          <div class="container">
+            <span class="name">Contenedor A</span>
+            <div class="rw">Capa de escritura</div>
+            <div class="ro">Capas de la imagen, sin cambios</div>
+          </div>
+          <div class="container">
+            <span class="name">Contenedor B</span>
+            <div class="rw">Capa de escritura</div>
+            <div class="ro">Capas de la imagen, sin cambios</div>
+          </div>
+        </div>
+      </div>
+      <div class="caption">
+        Dos contenedores leen las mismas capas, cada uno escribe en la suya
+      </div>
+    </div>
+  </body>
+</html>

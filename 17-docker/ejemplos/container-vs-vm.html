@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Containers vs virtual machines</title>
+    <!-- Source: docker.com/resources/what-container, "Containerized Applications" and "Virtual Machines" -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #ffffff;
+        font-family: system-ui, sans-serif;
+        font-size: 18px;
+        color: #111827;
+        width: 1200px;
+        height: 640px;
+        overflow: hidden;
+      }
+      .compare {
+        display: flex;
+        height: 640px;
+      }
+      .half {
+        flex: 1;
+        padding: 28px 32px;
+        display: flex;
+        flex-direction: column;
+      }
+      .half + .half {
+        border-left: 1px solid #e5e7eb;
+      }
+      .badge {
+        align-self: flex-start;
+        padding: 4px 16px;
+        border-radius: 999px;
+        font-weight: 600;
+        background: #e5e7eb;
+        color: #374151;
+      }
+      .stack {
+        margin-top: 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .apps {
+        display: flex;
+        gap: 8px;
+      }
+      .app {
+        flex: 1;
+        height: 150px;
+        border: 3px solid #111827;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 20px;
+      }
+      .vm {
+        flex: 1;
+        border: 3px solid #111827;
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .vm .title {
+        padding: 10px 0;
+        text-align: center;
+        font-weight: 700;
+        font-size: 17px;
+      }
+      .vm .vm-app {
+        padding: 12px 0;
+        text-align: center;
+        font-weight: 700;
+        border-top: 1px solid #e5e7eb;
+      }
+      .vm .guest {
+        padding: 14px 8px;
+        text-align: center;
+        background: #f3f4f6;
+        border-top: 1px solid #e5e7eb;
+        font-size: 16px;
+        line-height: 1.3;
+      }
+      .layer {
+        padding: 16px 0;
+        text-align: center;
+        border-radius: 12px;
+        font-weight: 600;
+      }
+      .docker {
+        background: #2563eb;
+        color: #ffffff;
+      }
+      .hyper {
+        background: #2563eb;
+        color: #ffffff;
+      }
+      .os {
+        background: #e5e7eb;
+      }
+      .infra {
+        background: #f3f4f6;
+        color: #374151;
+      }
+      .caption {
+        margin-top: auto;
+        color: #6b7280;
+        font-size: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="compare">
+      <div class="half">
+        <span class="badge">Contenedores</span>
+        <div class="stack">
+          <div class="apps">
+            <div class="app">App A</div>
+            <div class="app">App B</div>
+            <div class="app">App C</div>
+          </div>
+          <div class="layer docker">Docker</div>
+          <div class="layer os">Sistema operativo anfitrión</div>
+          <div class="layer infra">Infraestructura</div>
+        </div>
+        <div class="caption">Todas las apps comparten un sistema operativo</div>
+      </div>
+      <div class="half">
+        <span class="badge">Máquinas virtuales</span>
+        <div class="stack">
+          <div class="apps">
+            <div class="vm">
+              <div class="title">Máquina virtual</div>
+              <div class="vm-app">App A</div>
+              <div class="guest">Sistema operativo invitado</div>
+            </div>
+            <div class="vm">
+              <div class="title">Máquina virtual</div>
+              <div class="vm-app">App B</div>
+              <div class="guest">Sistema operativo invitado</div>
+            </div>
+            <div class="vm">
+              <div class="title">Máquina virtual</div>
+              <div class="vm-app">App C</div>
+              <div class="guest">Sistema operativo invitado</div>
+            </div>
+          </div>
+          <div class="layer hyper">Hipervisor</div>
+          <div class="layer infra">Infraestructura</div>
+        </div>
+        <div class="caption">Cada máquina trae su propio sistema operativo</div>
+      </div>
+    </div>
+  </body>
+</html>

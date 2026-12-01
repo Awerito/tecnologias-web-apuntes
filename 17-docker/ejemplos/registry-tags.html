@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Registry, repository and tags</title>
+    <!-- Source: docs.docker.com "What is a container?", registry diagram -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #ffffff;
+        font-family: system-ui, sans-serif;
+        font-size: 18px;
+        color: #111827;
+        width: 1200px;
+        height: 640px;
+        overflow: hidden;
+      }
+      .scene {
+        height: 640px;
+        padding: 28px 32px;
+        display: flex;
+        flex-direction: column;
+      }
+      .registry {
+        margin-top: 24px;
+        border: 3px solid #111827;
+        border-radius: 16px;
+        padding: 20px 24px;
+      }
+      .head {
+        font-weight: 700;
+        font-size: 17px;
+        color: #374151;
+        letter-spacing: 0.04em;
+      }
+      .repos {
+        margin-top: 18px;
+        display: flex;
+        gap: 24px;
+      }
+      .repo {
+        flex: 1;
+        border: 2px solid #9ca3af;
+        border-radius: 12px;
+        padding: 18px;
+      }
+      .repo .name {
+        font-family: ui-monospace, monospace;
+        font-size: 22px;
+        font-weight: 700;
+        margin: 6px 0 18px;
+      }
+      .tags {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .tag {
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: #f3f4f6;
+        font-family: ui-monospace, monospace;
+        font-size: 20px;
+      }
+      .tag.on {
+        background: #2563eb;
+        color: #ffffff;
+        font-weight: 700;
+      }
+      .full {
+        margin-top: 16px;
+        font-family: ui-monospace, monospace;
+        font-size: 18px;
+        color: #2563eb;
+      }
+      .note {
+        margin-top: 16px;
+        color: #6b7280;
+        font-size: 17px;
+      }
+      .caption {
+        margin-top: auto;
+        color: #6b7280;
+        font-size: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene">
+      <div class="registry">
+        <div class="head">REGISTRO · docker.io · DOCKER HUB</div>
+        <div class="repos">
+          <div class="repo">
+            <div class="head">REPOSITORIO</div>
+            <div class="name">library/node</div>
+            <div class="tags">
+              <span class="tag">22</span><span class="tag on">22-slim</span
+              ><span class="tag">24-slim</span>
+            </div>
+            <div class="full">docker.io/library/node:22-slim</div>
+          </div>
+          <div class="repo">
+            <div class="head">REPOSITORIO</div>
+            <div class="name">mobywhale/todo-app</div>
+            <div class="tags">
+              <span class="tag">1.0</span><span class="tag">latest</span>
+            </div>
+            <div class="note">Dos etiquetas, una imagen</div>
+          </div>
+        </div>
+      </div>
+      <div class="caption">
+        Un registro guarda repositorios, un repositorio guarda imágenes con
+        etiqueta
+      </div>
+    </div>
+  </body>
+</html>

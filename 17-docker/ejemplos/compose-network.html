@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Compose network</title>
+    <!-- Source: docs.docker.com/compose/how-tos/networking, web and db example with "8001:5432" -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #ffffff;
+        font-family: system-ui, sans-serif;
+        font-size: 18px;
+        color: #111827;
+        width: 1200px;
+        height: 640px;
+        overflow: hidden;
+      }
+      .scene {
+        height: 640px;
+        padding: 28px 32px;
+        display: flex;
+        flex-direction: column;
+      }
+      .host {
+        margin-top: 12px;
+        flex: 1;
+        border: 3px solid #111827;
+        border-radius: 16px;
+        padding: 18px 24px;
+        display: flex;
+        flex-direction: column;
+      }
+      .head {
+        font-weight: 700;
+        font-size: 17px;
+        color: #374151;
+        letter-spacing: 0.04em;
+      }
+      .inside {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .client {
+        width: 220px;
+        padding: 34px 0;
+        border-radius: 16px;
+        background: #f3f4f6;
+        text-align: center;
+        font-weight: 700;
+        font-size: 22px;
+      }
+      .client small,
+      .box small {
+        display: block;
+        font-weight: 400;
+        font-size: 15px;
+        margin-top: 6px;
+        color: #6b7280;
+      }
+      .network {
+        flex: 1;
+        align-self: stretch;
+        margin: 12px 0;
+        border: 2px dashed #9ca3af;
+        border-radius: 16px;
+        padding: 14px 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      .net-row {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .box {
+        width: 200px;
+        padding: 40px 0;
+        border: 3px solid #111827;
+        border-radius: 16px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 28px;
+        font-family: ui-monospace, monospace;
+      }
+      .box small {
+        font-family: system-ui, sans-serif;
+      }
+      .arrow {
+        color: #6b7280;
+        font-size: 17px;
+        text-align: center;
+        font-family: ui-monospace, monospace;
+      }
+      .arrow b {
+        display: block;
+        font-size: 40px;
+        color: #111827;
+        font-family: system-ui, sans-serif;
+      }
+      .port {
+        color: #2563eb;
+      }
+      .caption {
+        margin-top: 18px;
+        color: #6b7280;
+        font-size: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene">
+      <div class="host">
+        <div class="head">COMPUTADOR</div>
+        <div class="inside">
+          <div class="client">
+            Navegador o DBeaver<small>localhost:8001</small>
+          </div>
+          <div class="arrow">
+            <b>&#8594;</b><span class="port">8001:5432</span>
+          </div>
+          <div class="network">
+            <div class="head">RED DE COMPOSE</div>
+            <div class="net-row">
+              <div class="box">db<small>servicio</small></div>
+              <div class="arrow"><b>&#8592;</b>postgres://db:5432</div>
+              <div class="box">web<small>servicio</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="caption">
+        Dentro de la red se usa el nombre y el puerto del contenedor, desde
+        afuera el puerto publicado
+      </div>
+    </div>
+  </body>
+</html>
