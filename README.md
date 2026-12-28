@@ -1,50 +1,55 @@
-# Tecnologías Web: Apuntes
+# Tecnologías Web – Apuntes
 
-Repositorio con los apuntes y materiales de las clases del curso. Cada carpeta
-contiene el archivo principal de la sesión en formato Markdown y su versión en
-PDF generada con Pandoc.
+Apuntes del curso: desarrollo web y móvil con React y React Native.
 
-## Estructura de carpetas
+## Setup
 
-- `00-extras/`: Materiales complementarios (API, OAuth2, revisiones).
-- `01-git-github/` a `15-web-vs-mobil/`: Apuntes principales de cada clase
-numerada. Dentro de cada carpeta encontrarás un archivo `NN-nombre.md` y su PDF
-correspondiente.
-- `Tecnologías Móviles y Web.pdf`: Presentación general del curso.
+### Windows
 
-## Cómo generar todos los PDFs
+1. [Node.js (LTS)](https://nodejs.org/): instalador `.msi`.
+1. pnpm: `npm install -g pnpm`
+1. [Git](https://git-scm.com/downloads)
+1. Editor: [VS Code](https://code.visualstudio.com/) + extensiones
+   [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
+   y [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode).
+1. Habilitar scripts en PowerShell (como administrador):
+   `Set-ExecutionPolicy RemoteSigned`
 
-1. Instala las dependencias necesarias:
-   - [Pandoc](https://pandoc.org/) (variable `PANDOC_COMMAND`, por defecto
-   `pandoc`).
-   - Un motor LaTeX con soporte para XeLaTeX (por ejemplo, TeX Live) utilizado
-   por Pandoc (`PDF_ENGINE`, por defecto `xelatex`).
-2. Ejecuta el script de compilación desde la raíz del repositorio:
+### Linux (Ubuntu / Debian)
 
-   ```bash
-   ./scripts/build_pdfs.sh
-   ```
+1. Node.js con [nvm](https://github.com/nvm-sh/nvm).
+1. `sudo apt install git`
+1. `npm install -g pnpm`
 
-El script recorre cada carpeta que contiene un archivo Markdown de clase y
-genera el PDF correspondiente utilizando el comando:
+### Móvil (clases 12 en adelante)
 
-```bash
-pandoc -t beamer --pdf-engine=xelatex archivo.md -o archivo.pdf
-```
+- App **Expo Go** en el teléfono:
+  [Play Store](https://play.google.com/store/apps/details?id=host.exp.exponent)
+  / App Store.
 
-Puedes sobreescribir el comando de Pandoc y el motor de PDF mediante las
-variables de entorno `PANDOC_COMMAND` y `PDF_ENGINE` al ejecutar el script.
+## Índice
 
-## Evaluaciones 2025
-
-### Evaluación 1: **Frontend Web**
-
-- 📅 **Martes 11 de noviembre 2025** → muestra preliminar + feedback
-- 📅 **Jueves 13 de noviembre 2025** → entrega final (URL + código +
-presentación)
-
-### Evaluación 2: **Frontend Móvil**
-
-- 📅 **Martes 02 de diciembre 2025** → muestra preliminar + feedback
-- 📅 **Jueves 04 de diciembre 2025** → entrega final (app + código +
-presentación)
+- [Tecnologías Móviles y Web.pdf](Tecnologi%CC%81as%20Mo%CC%81viles%20y%20Web.pdf): programa del curso.
+- `00-extras/00-template/`: plantilla de presentación.
+- [00-extras/01-api](00-extras/01-api/01-api.md)
+- [00-extras/02-oauth2](00-extras/02-oauth2/02-oauth2.md)
+- [00-extras/03-summary](00-extras/03-summary/03-revision.md)
+- [Enlaces de descarga](00-extras/enlaces-de-descarga.md)
+- [01-introduccion](01-introduccion/01-introduccion.md)
+- [02-html-css](02-html-css/02-html-css.md)
+- [03-javascript](03-javascript/03-javascript.md)
+- [04-javascript-extended](04-javascript-extended/04-javascript-extended.md)
+- [05-react-introduction](05-react-introduction/05-react-introduction.md)
+- [06-react](06-react/06-react.md)
+- [07-javascript-fetch](07-javascript-fetch/07-javascript-fetch.md)
+- [08-react-hooks-context](08-react-hooks-context/08-react-hooks-context.md)
+- [09-react-router](09-react-router/09-react-router.md)
+- [10-react-tailwind](10-react-tailwind/10-react-tailwind.md)
+- [11-react-build](11-react-build/11-react-build.md)
+- [12-react-native](12-react-native/12-react-native.md)
+- [13-react-native-tailwind](13-react-native-tailwind/13-react-native-tailwind.md)
+- [14-react-native-navigation](14-react-native-navigation/14-react-native-navigation.md)
+- [15-web-vs-mobil](15-web-vs-mobil/15-web-vs-mobil.md)
+- [16-patrones-ux](16-patrones-ux/16-patrones-ux.md)
+- [17-docker](17-docker/17-docker.md)
+- [18-react-native-ejemplos](18-react-native-ejemplos/18-react-native-ejemplos.md)
